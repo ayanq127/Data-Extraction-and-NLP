@@ -1,0 +1,195 @@
+Blackcoffer NLP Data Extraction and Text Analysis Project
+Submitted by: Ayan Qureshi
+Date: 5 November 2025
+
+------------------------------------------------------------
+PROJECT OBJECTIVE
+------------------------------------------------------------
+
+The goal of this project is to:
+- Extract text content from URLs provided in Input.xlsx
+- Perform sentiment and readability analysis using given MasterDictionary and StopWords
+- Produce output in a structured format (output.xlsx) identical to Output Data Structure.xlsx
+
+This project demonstrates text extraction, cleaning, natural language analysis, and automated reporting — all using Python.
+
+------------------------------------------------------------
+PROJECT FILES INCLUDED
+------------------------------------------------------------
+
+| File | Description |
+|------|--------------|
+| main.py | Main Python script for extraction and analysis |
+| Input.xlsx | Contains all URLs to process (provided) |
+| Output Data Structure.xlsx | Defines the structure of the final output file |
+| MasterDictionary/ | Contains Positive and Negative word lists |
+| StopWords/ | Contains multiple stopword lists |
+| output.xlsx | Final generated output with analysis metrics |
+| Instructions_Documentation.txt | This documentation explaining approach and execution |
+
+------------------------------------------------------------
+APPROACH AND SOLUTION OVERVIEW
+------------------------------------------------------------
+
+Step-by-Step Methodology
+
+Step 1: Input Data Handling
+- The script reads Input.xlsx using pandas.
+- Extracts two main columns: URL_ID (unique identifier) and URL (web address of the article).
+
+Step 2: Article Extraction
+- The script uses the newspaper3k library to fetch the article content.
+- If the site times out or fails to load:
+  - It retries up to 3 times.
+  - If all fail, it falls back to requests + BeautifulSoup to manually extract <h1> and <p> tags.
+- Extracted article text is saved in the articles_text/ folder as {URL_ID}.txt.
+
+Step 3: Text Cleaning
+- The text is cleaned by:
+  - Removing punctuation and numbers using regex.
+  - Converting to lowercase.
+  - Removing stopwords (loaded from all files in the StopWords directory).
+
+Step 4: Sentiment Scoring
+- Words are compared against Positive and Negative lists from MasterDictionary.
+- The following metrics are calculated:
+  - Positive Score = Count of positive words.
+  - Negative Score = Count of negative words.
+  - Polarity Score = (Positive − Negative) / (Positive + Negative)
+  - Subjectivity Score = (Positive + Negative) / Total Words
+
+Step 5: Readability Analysis
+- Uses NLTK’s sentence tokenizer to calculate:
+  - Average Sentence Length = Total words ÷ Total sentences
+  - Complex Words = Words with more than 2 syllables
+  - Percentage of Complex Words = Complex ÷ Total words
+  - Fog Index = 0.4 × (Average Sentence Length + % Complex Words)
+
+Step 6: Additional Features
+- Personal Pronouns: Count of “I, we, my, ours, us”
+- Average Word Length: Mean number of characters per word
+- Syllables per Word: Average syllable count
+
+Step 7: Output Generation
+- Results for all URLs are stored in a Pandas DataFrame.
+- Columns are arranged exactly as per Output Data Structure.xlsx.
+- Saved as output.xlsx in the root project folder.
+
+------------------------------------------------------------
+DEPENDENCIES
+------------------------------------------------------------
+
+Ensure the following Python packages are installed before running the script.
+
+Install all required dependencies:
+    pip install pandas requests beautifulsoup4 nltk openpyxl newspaper3k lxml_html_clean
+
+Additional NLTK setup (first run only):
+    python -m nltk.downloader punkt punkt_tab
+
+------------------------------------------------------------
+HOW TO RUN THE SCRIPT
+------------------------------------------------------------
+
+Option 1 — Using Command Prompt / PowerShell (Recommended):
+    Step 1: Navigate to project directory
+        cd C:\Users\ayanq\OneDrive\Desktop\Blackcoffer_NLP_Project
+
+    Step 2: Activate virtual environment (if created)
+        venv\Scripts\activate
+
+    Step 3: Run the Python script
+        python main.py
+
+Option 2 — Using VS Code:
+    1. Open the project folder in Visual Studio Code.
+    2. Open main.py.
+    3. Ensure the correct Python environment (venv) is selected.
+    4. Run the script (Run or F5).
+
+------------------------------------------------------------
+OUTPUT DESCRIPTION
+------------------------------------------------------------
+
+The final file output.xlsx contains the following columns:
+
+| Column | Description |
+|---------|--------------|
+| URL_ID | Unique article ID |
+| URL | Web link of article |
+| POSITIVE SCORE | Count of positive words |
+| NEGATIVE SCORE | Count of negative words |
+| POLARITY SCORE | (POS−NEG)/(POS+NEG) |
+| SUBJECTIVITY SCORE | (POS+NEG)/Total words |
+| AVG SENTENCE LENGTH | Words per sentence |
+| PERCENTAGE OF COMPLEX WORDS | Complex words ÷ Total words |
+| FOG INDEX | 0.4 × (Avg sentence length + % complex) |
+| AVG NUMBER OF WORDS PER SENTENCE | Average words per sentence |
+| COMPLEX WORD COUNT | Count of words with >2 syllables |
+| WORD COUNT | Total words after cleaning |
+| SYLLABLE PER WORD | Average syllables per word |
+| PERSONAL PRONOUNS | Count of “I, we, my, ours, us” |
+| AVG WORD LENGTH | Average characters per word |
+
+------------------------------------------------------------
+EXAMPLE CONSOLE OUTPUT
+------------------------------------------------------------
+
+Processing Netclan20241017...
+Processing Netclan20241018...
+Attempt 1 failed for https://insights.blackcoffer.com/... (timeout)
+Using fallback extractor for https://insights.blackcoffer.com/...
+Analysis Complete! File saved as 'output.xlsx'
+
+------------------------------------------------------------
+COMMON ISSUES & FIXES
+------------------------------------------------------------
+
+| Issue | Reason | Fix |
+|--------|--------|-----|
+| Resource punkt_tab not found | Missing NLTK tokenizer | Run python -m nltk.downloader punkt punkt_tab |
+| ImportError: lxml.html.clean | Missing dependency | Run pip install "lxml[html_clean]" |
+| Article download() failed | Website timed out or missing | Automatically retried or skipped |
+| Output values all same | Extraction failed (empty articles) | Ensure fallback is active and check internet connection |
+| SyntaxError or encoding errors | Wrong Python version | Use Python 3.8 or higher |
+
+------------------------------------------------------------
+DELIVERABLES CHECKLIST
+------------------------------------------------------------
+
+- main.py – Python script
+- output.xlsx – Generated output file
+- Instructions_Documentation.txt – Setup + explanation
+- (Optional) articles_text/ – Folder with raw extracted text
+
+------------------------------------------------------------
+AUTHOR INFORMATION
+------------------------------------------------------------
+
+Name: Ayan Qureshi
+Project: Blackcoffer Text Extraction and NLP Analysis
+Languages: Python (pandas, NLTK, BeautifulSoup, newspaper3k)
+Date: November 2025
+
+------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------
+
+This project demonstrates the use of:
+- Text scraping (via newspaper3k and BeautifulSoup)
+- Sentiment analysis (via word dictionary)
+- Readability metrics (Fog Index, Sentence Length, Complex Words)
+- NLP preprocessing (stopword removal, tokenization, syllable counting)
+- Data reporting (final structured Excel output)
+
+The workflow is fully automated and reproducible.
+
+------------------------------------------------------------
+FINAL SUBMISSION PACKAGE CONTENTS
+------------------------------------------------------------
+main.py
+output.xlsx
+Instructions_Documentation.txt
+MasterDictionary/
+StopWords/
+Input.xlsx
